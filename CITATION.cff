@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "randtri: exact samplers and extremal statistics for random triangulations and dissections"
+version: 0.2.0
+date-released: 2026-12-21
+license: MIT
+repository-code: "https://github.com/loulounassih-prog/randtri"
+authors:
+  - family-names: Lasorne
+    given-names: Gaspard
+  - family-names: Nassih
+    given-names: Elouan
+  - family-names: Robert
+    given-names: Marie
+keywords:
+  - random triangulations
+  - Galton-Watson trees
+  - maximum degree
+  - extreme values
+  - dissections
