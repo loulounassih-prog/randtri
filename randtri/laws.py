@@ -40,6 +40,16 @@ def power_law(beta, K=100000):
     return p
 
 
+def subcritical_power_law(beta, mean, K=100000):
+    """mu_1 = 0 and mu_k proportional to k^-beta for k >= 2, with the given mean < 1: the condensation
+    regime, where a dissection has one face with a positive fraction of the vertices (beta > 2)."""
+    if not 0 < mean < 1:
+        raise ValueError("mean must be in (0, 1)")
+    p = power_law(beta, K) * mean
+    p[0] = 1.0 - p[2:].sum()
+    return p
+
+
 def dissection_uniform(K=400):
     """Dual tree of a uniform dissection: mu_0 = 2 - sqrt 2, mu_j = ((2 - sqrt 2)/2)^(j-1), j >= 2."""
     c = (2 - 2 ** 0.5) / 2

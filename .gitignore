@@ -6,6 +6,10 @@ __pycache__/
 venv/
 .ipynb_checkpoints/
 
+# downloaded data, and outputs of runs on real prices
+data/
+results_real/
+
 # editors and systems
 .vscode/
 .idea/

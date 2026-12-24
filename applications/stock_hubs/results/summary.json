@@ -1,0 +1,159 @@
+{
+  "days": 1258,
+  "stocks": 472,
+  "first_day": "2013-02-11",
+  "last_day": "2018-02-07",
+  "returns_above_25_percent_set_to_zero": 46,
+  "largest_degree": 54,
+  "top10_degrees": 333,
+  "largest_hubs": [
+    [
+      "ITW",
+      54
+    ],
+    [
+      "BLK",
+      45
+    ],
+    [
+      "BRK.B",
+      42
+    ],
+    [
+      "HON",
+      39
+    ],
+    [
+      "PFG",
+      36
+    ],
+    [
+      "FISV",
+      27
+    ],
+    [
+      "IVZ",
+      24
+    ],
+    [
+      "AMP",
+      22
+    ],
+    [
+      "TEL",
+      22
+    ],
+    [
+      "PEP",
+      22
+    ]
+  ],
+  "rank_correlation_degree_vs_average_correlation": 0.42336467498272456,
+  "null_models": {
+    "uniform triangulation": {
+      "largest_degree_mean": 35.5115,
+      "largest_degree_95": [
+        25.0,
+        55.0
+      ],
+      "p_value_largest_degree": 0.02999250187453137,
+      "top10_mean": 239.4055,
+      "top10_95": [
+        206.97500000000002,
+        279.0
+      ]
+    },
+    "random insertion": {
+      "largest_degree_mean": 74.20375,
+      "largest_degree_95": [
+        53.0,
+        103.0
+      ],
+      "p_value_largest_degree": 0.9722569357660585,
+      "top10_mean": 417.564,
+      "top10_95": [
+        370.975,
+        461.0
+      ]
+    },
+    "pure noise": {
+      "largest_degree_mean": 33.605,
+      "largest_degree_95": [
+        26.0,
+        46.025000000000006
+      ],
+      "p_value_largest_degree": 0.004975124378109453,
+      "top10_mean": 234.265,
+      "top10_95": [
+        210.0,
+        263.05
+      ],
+      "top20_kept_mean": 0.8583333333333333,
+      "top20_kept_95": [
+        0.25,
+        1.5
+      ]
+    },
+    "1 factor": {
+      "largest_degree_mean": 155.5,
+      "largest_degree_95": [
+        124.925,
+        196.0
+      ],
+      "p_value_largest_degree": 1.0,
+      "top10_mean": 701.205,
+      "top10_95": [
+        686.0,
+        713.075
+      ],
+      "top20_kept_mean": 9.85,
+      "top20_kept_95": [
+        8.2375,
+        11.2625
+      ]
+    },
+    "10 factors": {
+      "largest_degree_mean": 65.57,
+      "largest_degree_95": [
+        53.975,
+        80.025
+      ],
+      "p_value_largest_degree": 0.9751243781094527,
+      "top10_mean": 400.495,
+      "top10_95": [
+        368.925,
+        429.0
+      ],
+      "top20_kept_mean": 5.258333333333334,
+      "top20_kept_95": [
+        4.25,
+        6.5
+      ]
+    },
+    "20 factors": {
+      "largest_degree_mean": 57.24,
+      "largest_degree_95": [
+        45.975,
+        73.0
+      ],
+      "p_value_largest_degree": 0.6666666666666666,
+      "top10_mean": 339.33,
+      "top10_95": [
+        313.0,
+        364.0
+      ],
+      "top20_kept_mean": 5.120833333333334,
+      "top20_kept_95": [
+        3.5,
+        6.5
+      ]
+    }
+  },
+  "top20_kept_from_one_fifth_to_the_next": 5.25,
+  "next_period_volatility_percent": {
+    "periphery": 12.800431241633559,
+    "hubs": 13.569045325599342,
+    "low average correlation": 12.70982845908812,
+    "random": 12.909717996424204
+  }
+}

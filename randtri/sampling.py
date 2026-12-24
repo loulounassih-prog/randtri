@@ -124,3 +124,38 @@ def sample_stacked_tree(d, m, rng=None):
     seq[:m] = d + 1
     rng.shuffle(seq)
     return lukasiewicz_rotation(seq)
+
+
+def sample_leaf_weighted(mu, L, size, rng=None):
+    """Weighted samples of BGW(mu) trees conditioned to have L leaves, for heavy-tailed mu, critical
+    or not: a list of Lukasiewicz sequences and an array of importance weights.
+
+    `sample_leaf_conditioned` waits until the constraint is met by chance, which is hopeless when mu
+    has a mean smaller than 1 (one very large face is needed). Here one internal vertex, chosen
+    uniformly, receives the number of children that satisfies the constraint. The density of the
+    result with respect to the target law is proportional to the harmonic mean of the mu[c] over the
+    internal vertices, which is the returned weight (normalised to mean 1)."""
+    rng = np.random.default_rng(rng)
+    mu = np.asarray(mu, dtype=float)
+    if len(mu) < 3 or mu[1] != 0:
+        raise ValueError("this sampler needs mu[1] = 0")
+    cdf = np.cumsum(mu[2:]) / mu[2:].sum()
+    seqs, weights = [], []
+    while len(seqs) < size:
+        runs = rng.geometric(mu[0], size=L) - 1  # internal vertices before each leaf
+        K = int(runs.sum())
+        if K == 0:
+            continue
+        c = np.minimum(np.searchsorted(cdf, rng.random(K)), len(cdf) - 1) + 2
+        i = rng.integers(K)
+        c[i] = L - 1 + K - (c.sum() - c[i])  # sum(c - 1) = L - 1
+        if c[i] < 2 or c[i] >= len(mu) or mu[c[i]] == 0:
+            continue
+        seq = np.zeros(K + L, dtype=np.int64)
+        mask = np.ones(K + L, bool)
+        mask[np.cumsum(runs + 1) - 1] = False
+        seq[mask] = c
+        seqs.append(lukasiewicz_rotation(seq))
+        weights.append(K / np.sum(1.0 / mu[c]))
+    weights = np.array(weights)
+    return seqs, weights / weights.mean()

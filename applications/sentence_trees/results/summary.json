@@ -1,0 +1,380 @@
+{
+  "Arabic": {
+    "sentences": 997,
+    "words_per_sentence": 18.570712136409227,
+    "ratio_ends": 0.38526975598835905,
+    "ratio_ends_95": [
+      0.37154120626151016,
+      0.39768098346164704
+    ],
+    "ratio_starts": 0.026508352892447882,
+    "ratio_starts_95": [
+      0.02292220318694052,
+      0.03028229190925322
+    ],
+    "ratio_random_order": 0.21300144635322682,
+    "largest_per_sentence_ends": 2.20160481444333,
+    "largest_per_sentence_starts": 1.1664994984954864,
+    "largest_per_sentence_random_order": 1.9589267803410233
+  },
+  "Chinese": {
+    "sentences": 999,
+    "words_per_sentence": 18.52952952952953,
+    "ratio_ends": 0.14175473913772857,
+    "ratio_ends_95": [
+      0.1333101556635608,
+      0.15035157667468277
+    ],
+    "ratio_starts": 0.256898358365351,
+    "ratio_starts_95": [
+      0.24712226888072486,
+      0.26669066334743
+    ],
+    "ratio_random_order": 0.199953397271687,
+    "largest_per_sentence_ends": 1.6136136136136137,
+    "largest_per_sentence_starts": 1.9259259259259258,
+    "largest_per_sentence_random_order": 1.8345345345345343
+  },
+  "Czech": {
+    "sentences": 998,
+    "words_per_sentence": 16.01302605210421,
+    "ratio_ends": 0.34604357798165136,
+    "ratio_ends_95": [
+      0.3293121593473528,
+      0.3623395076079994
+    ],
+    "ratio_starts": 0.04006740310803221,
+    "ratio_starts_95": [
+      0.034841806598212705,
+      0.045101589387342204
+    ],
+    "ratio_random_order": 0.19811901541887117,
+    "largest_per_sentence_ends": 1.877755511022044,
+    "largest_per_sentence_starts": 1.1793587174348696,
+    "largest_per_sentence_random_order": 1.7574649298597194
+  },
+  "English": {
+    "sentences": 1000,
+    "words_per_sentence": 18.732,
+    "ratio_ends": 0.30342871874194377,
+    "ratio_ends_95": [
+      0.2895840742817694,
+      0.31888888160253503
+    ],
+    "ratio_starts": 0.04571226080793764,
+    "ratio_starts_95": [
+      0.04027046888331164,
+      0.05136519883059249
+    ],
+    "ratio_random_order": 0.1746144641488376,
+    "largest_per_sentence_ends": 1.866,
+    "largest_per_sentence_starts": 1.211,
+    "largest_per_sentence_random_order": 1.72365
+  },
+  "Finnish": {
+    "sentences": 999,
+    "words_per_sentence": 13.485485485485485,
+    "ratio_ends": 0.16748768472906406,
+    "ratio_ends_95": [
+      0.1540482655413695,
+      0.1807042590452565
+    ],
+    "ratio_starts": 0.15555555555555556,
+    "ratio_starts_95": [
+      0.143667932012722,
+      0.1668610513917852
+    ],
+    "ratio_random_order": 0.19419816752123528,
+    "largest_per_sentence_ends": 1.3413413413413413,
+    "largest_per_sentence_starts": 1.5055055055055055,
+    "largest_per_sentence_random_order": 1.6187687687687684
+  },
+  "French": {
+    "sentences": 1000,
+    "words_per_sentence": 22.172,
+    "ratio_ends": 0.3746084777615369,
+    "ratio_ends_95": [
+      0.3618360957515516,
+      0.38679075138827457
+    ],
+    "ratio_starts": 0.029428819947810957,
+    "ratio_starts_95": [
+      0.025453961354501738,
+      0.033478499111024865
+    ],
+    "ratio_random_order": 0.18077049845668153,
+    "largest_per_sentence_ends": 2.297,
+    "largest_per_sentence_starts": 1.174,
+    "largest_per_sentence_random_order": 1.85015
+  },
+  "Galician": {
+    "sentences": 998,
+    "words_per_sentence": 21.094188376753507,
+    "ratio_ends": 0.36988434163701067,
+    "ratio_ends_95": [
+      0.35597142404179316,
+      0.383064518455957
+    ],
+    "ratio_starts": 0.035772842450439706,
+    "ratio_starts_95": [
+      0.03147624541123714,
+      0.04023828930093555
+    ],
+    "ratio_random_order": 0.17928854920078827,
+    "largest_per_sentence_ends": 2.2054108216432864,
+    "largest_per_sentence_starts": 1.2084168336673347,
+    "largest_per_sentence_random_order": 1.8183867735470944
+  },
+  "German": {
+    "sentences": 1000,
+    "words_per_sentence": 18.561,
+    "ratio_ends": 0.2727076124567474,
+    "ratio_ends_95": [
+      0.25986825301593564,
+      0.2852146947529166
+    ],
+    "ratio_starts": 0.056450153790483085,
+    "ratio_starts_95": [
+      0.05037829424449073,
+      0.06331729372229994
+    ],
+    "ratio_random_order": 0.16494773511016997,
+    "largest_per_sentence_ends": 1.873,
+    "largest_per_sentence_starts": 1.252,
+    "largest_per_sentence_random_order": 1.6779999999999997
+  },
+  "Hindi": {
+    "sentences": 1000,
+    "words_per_sentence": 21.532,
+    "ratio_ends": 0.1116642958748222,
+    "ratio_ends_95": [
+      0.10508361419680788,
+      0.11820633865097253
+    ],
+    "ratio_starts": 0.2567901234567901,
+    "ratio_starts_95": [
+      0.24576730364632665,
+      0.2671613396232042
+    ],
+    "ratio_random_order": 0.1861795576100696,
+    "largest_per_sentence_ends": 1.563,
+    "largest_per_sentence_starts": 2.173,
+    "largest_per_sentence_random_order": 1.8933500000000003
+  },
+  "Icelandic": {
+    "sentences": 1000,
+    "words_per_sentence": 16.88,
+    "ratio_ends": 0.31855178220600616,
+    "ratio_ends_95": [
+      0.30344323742245577,
+      0.33333560895685416
+    ],
+    "ratio_starts": 0.06646525679758308,
+    "ratio_starts_95": [
+      0.06001812429309202,
+      0.07246982961092154
+    ],
+    "ratio_random_order": 0.18915681438638116,
+    "largest_per_sentence_ends": 1.829,
+    "largest_per_sentence_starts": 1.292,
+    "largest_per_sentence_random_order": 1.7491500000000002
+  },
+  "Indonesian": {
+    "sentences": 999,
+    "words_per_sentence": 17.077077077077078,
+    "ratio_ends": 0.33912817851582766,
+    "ratio_ends_95": [
+      0.32551439651820113,
+      0.3517333455810081
+    ],
+    "ratio_starts": 0.022481551398661405,
+    "ratio_starts_95": [
+      0.01840338716005974,
+      0.026601198382124033
+    ],
+    "ratio_random_order": 0.19051139498719347,
+    "largest_per_sentence_ends": 1.975975975975976,
+    "largest_per_sentence_starts": 1.1111111111111112,
+    "largest_per_sentence_random_order": 1.783033033033033
+  },
+  "Italian": {
+    "sentences": 999,
+    "words_per_sentence": 21.4994994994995,
+    "ratio_ends": 0.35926513948741207,
+    "ratio_ends_95": [
+      0.34502485198800453,
+      0.37318912481399863
+    ],
+    "ratio_starts": 0.033292794162359376,
+    "ratio_starts_95": [
+      0.029022241905608225,
+      0.03739410216100215
+    ],
+    "ratio_random_order": 0.17626325193521736,
+    "largest_per_sentence_ends": 2.155155155155155,
+    "largest_per_sentence_starts": 1.1881881881881882,
+    "largest_per_sentence_random_order": 1.7935435435435434
+  },
+  "Japanese": {
+    "sentences": 1000,
+    "words_per_sentence": 25.732,
+    "ratio_ends": 0.06353925779099219,
+    "ratio_ends_95": [
+      0.05892041070245387,
+      0.06814186792803524
+    ],
+    "ratio_starts": 0.4000273897562312,
+    "ratio_starts_95": [
+      0.3902184569874663,
+      0.41036361287430567
+    ],
+    "ratio_random_order": 0.1744467429863911,
+    "largest_per_sentence_ends": 1.434,
+    "largest_per_sentence_starts": 3.048,
+    "largest_per_sentence_random_order": 1.9488000000000003
+  },
+  "Korean": {
+    "sentences": 999,
+    "words_per_sentence": 15.002002002002001,
+    "ratio_ends": 0.028140989198408187,
+    "ratio_ends_95": [
+      0.02445646697146896,
+      0.03221297998885941
+    ],
+    "ratio_starts": 0.5023897058823529,
+    "ratio_starts_95": [
+      0.49139161288986904,
+      0.513862857890225
+    ],
+    "ratio_random_order": 0.26182074805768246,
+    "largest_per_sentence_ends": 1.162162162162162,
+    "largest_per_sentence_starts": 2.950950950950951,
+    "largest_per_sentence_random_order": 2.072272272272272
+  },
+  "Polish": {
+    "sentences": 999,
+    "words_per_sentence": 15.743743743743744,
+    "ratio_ends": 0.33136094674556216,
+    "ratio_ends_95": [
+      0.3171470127748987,
+      0.34500437421820446
+    ],
+    "ratio_starts": 0.05322178711285155,
+    "ratio_starts_95": [
+      0.04753282458947982,
+      0.05961239627135601
+    ],
+    "ratio_random_order": 0.2046125283751629,
+    "largest_per_sentence_ends": 1.91991991991992,
+    "largest_per_sentence_starts": 1.2472472472472473,
+    "largest_per_sentence_random_order": 1.811161161161161
+  },
+  "Portuguese": {
+    "sentences": 999,
+    "words_per_sentence": 20.86086086086086,
+    "ratio_ends": 0.3590589270008795,
+    "ratio_ends_95": [
+      0.34681194326816717,
+      0.3706848267538806
+    ],
+    "ratio_starts": 0.03156450137236963,
+    "ratio_starts_95": [
+      0.02735396733552382,
+      0.03636945197087522
+    ],
+    "ratio_random_order": 0.17851893228151078,
+    "largest_per_sentence_ends": 2.186186186186186,
+    "largest_per_sentence_starts": 1.1681681681681682,
+    "largest_per_sentence_random_order": 1.804054054054054
+  },
+  "Russian": {
+    "sentences": 998,
+    "words_per_sentence": 16.406813627254508,
+    "ratio_ends": 0.33410020449897754,
+    "ratio_ends_95": [
+      0.31991500013945834,
+      0.3478100509924938
+    ],
+    "ratio_starts": 0.05865546218487395,
+    "ratio_starts_95": [
+      0.052976190476190475,
+      0.06478153081844543
+    ],
+    "ratio_random_order": 0.20493681847269235,
+    "largest_per_sentence_ends": 1.9589178356713426,
+    "largest_per_sentence_starts": 1.2745490981963927,
+    "largest_per_sentence_random_order": 1.8366733466933869
+  },
+  "Spanish": {
+    "sentences": 998,
+    "words_per_sentence": 21.031062124248496,
+    "ratio_ends": 0.3691014867485456,
+    "ratio_ends_95": [
+      0.35652660585140267,
+      0.3803449903424992
+    ],
+    "ratio_starts": 0.027704485488126648,
+    "ratio_starts_95": [
+      0.02379876175637531,
+      0.03179581451582117
+    ],
+    "ratio_random_order": 0.17835166767436617,
+    "largest_per_sentence_ends": 2.218436873747495,
+    "largest_per_sentence_starts": 1.1633266533066133,
+    "largest_per_sentence_random_order": 1.8291583166332668
+  },
+  "Swedish": {
+    "sentences": 999,
+    "words_per_sentence": 17.15015015015015,
+    "ratio_ends": 0.3131038647342995,
+    "ratio_ends_95": [
+      0.2989919673140608,
+      0.3282401241026472
+    ],
+    "ratio_starts": 0.03238316850882296,
+    "ratio_starts_95": [
+      0.027691665890439168,
+      0.03758842678528377
+    ],
+    "ratio_random_order": 0.16870552936290417,
+    "largest_per_sentence_ends": 1.7497497497497498,
+    "largest_per_sentence_starts": 1.1341341341341342,
+    "largest_per_sentence_random_order": 1.649099099099099
+  },
+  "Thai": {
+    "sentences": 999,
+    "words_per_sentence": 22.076076076076077,
+    "ratio_ends": 0.40072016460905346,
+    "ratio_ends_95": [
+      0.3892122710296408,
+      0.41143589939761993
+    ],
+    "ratio_starts": 0.02982693015834049,
+    "ratio_starts_95": [
+      0.026259027539973424,
+      0.033732586558739196
+    ],
+    "ratio_random_order": 0.21747113536666224,
+    "largest_per_sentence_ends": 2.5575575575575575,
+    "largest_per_sentence_starts": 1.2052052052052051,
+    "largest_per_sentence_random_order": 2.072222222222222
+  },
+  "Turkish": {
+    "sentences": 997,
+    "words_per_sentence": 14.77331995987964,
+    "ratio_ends": 0.0645488340655627,
+    "ratio_ends_95": [
+      0.05849038680336275,
+      0.07036493228352546
+    ],
+    "ratio_starts": 0.37845528455284555,
+    "ratio_starts_95": [
+      0.3654014679369618,
+      0.3921346226504088
+    ],
+    "ratio_random_order": 0.2147024945565265,
+    "largest_per_sentence_ends": 1.3139418254764292,
+    "largest_per_sentence_starts": 2.374122367101304,
+    "largest_per_sentence_random_order": 1.8204112337011034
+  }
+}

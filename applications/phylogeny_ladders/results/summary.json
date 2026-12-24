@@ -1,0 +1,50 @@
+{
+  "trees": 665,
+  "larger_than_1500_leaves_left_out": 10,
+  "rooted_trees": {
+    "count": 388,
+    "median_leaves": 56.5,
+    "mean_longest_ladder": 3.920103092783505,
+    "yule": {
+      "predicted_mean": 3.3266961663888606,
+      "z_score": 12.311564372065552,
+      "share_beyond_5_percent": 0.11597938144329897,
+      "expected_share_beyond_5_percent": 0.026110614330776195
+    },
+    "aldous": {
+      "predicted_mean": 3.9754395067186756,
+      "z_score": -0.905168451241725,
+      "share_beyond_5_percent": 0.04896907216494845,
+      "expected_share_beyond_5_percent": 0.03135380932492127
+    },
+    "uniform": {
+      "predicted_mean": 5.5495369837631054,
+      "z_score": -17.650008048434792,
+      "share_beyond_5_percent": 0.01288659793814433,
+      "expected_share_beyond_5_percent": 0.03613478340235076
+    }
+  },
+  "all_trees": {
+    "count": 655,
+    "median_leaves": 59.0,
+    "mean_longest_ladder": 4.111450381679389,
+    "yule": {
+      "predicted_mean": 3.3210657563840758,
+      "z_score": 21.29705594206163,
+      "share_beyond_5_percent": 0.13587786259541984,
+      "expected_share_beyond_5_percent": 0.025905844674400404
+    },
+    "aldous": {
+      "predicted_mean": 3.966896990656323,
+      "z_score": 3.0712249572670514,
+      "share_beyond_5_percent": 0.06564885496183206,
+      "expected_share_beyond_5_percent": 0.031027484937648647
+    },
+    "uniform": {
+      "predicted_mean": 5.535534627012111,
+      "z_score": -20.041649954833172,
+      "share_beyond_5_percent": 0.024427480916030534,
+      "expected_share_beyond_5_percent": 0.036440542328716075
+    }
+  }
+}

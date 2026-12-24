@@ -1,0 +1,121 @@
+{
+  "tree_algebras": [
+    {
+      "N": 30,
+      "samples": 4000,
+      "loewy_mean": 5.26525,
+      "loewy_predicted": 5.479776439921986,
+      "global_dimension_plus_1_mean": 5.2705,
+      "correlation": -0.11962211871200651
+    },
+    {
+      "N": 100,
+      "samples": 3000,
+      "loewy_mean": 6.599666666666667,
+      "loewy_predicted": 6.708400054616687,
+      "global_dimension_plus_1_mean": 6.5953333333333335,
+      "correlation": -0.018615131042253333
+    },
+    {
+      "N": 300,
+      "samples": 2000,
+      "loewy_mean": 7.809,
+      "loewy_predicted": 7.825679781788373,
+      "global_dimension_plus_1_mean": 7.7925,
+      "correlation": -0.08395372813378082
+    },
+    {
+      "N": 1000,
+      "samples": 800,
+      "loewy_mean": 9.0525,
+      "loewy_predicted": 9.037815249825305,
+      "global_dimension_plus_1_mean": 9.0725,
+      "correlation": 0.023084666286404296
+    },
+    {
+      "N": 3000,
+      "samples": 300,
+      "loewy_mean": 10.083333333333334,
+      "loewy_predicted": 10.132560194208793,
+      "global_dimension_plus_1_mean": 10.07,
+      "correlation": 0.034939580388914177
+    }
+  ],
+  "all_gentle_algebras": [
+    {
+      "N": 30,
+      "samples": 40000,
+      "loewy_mean": 20.992275,
+      "loewy_predicted": 20.328421617788447,
+      "probability_finite_global_dimension": 0.118875,
+      "standard_error": 0.0016182068345471168,
+      "conjecture": 0.12909944487358055,
+      "loewy_mean_given_finite": 20.063091482649842,
+      "global_dimension_plus_1_mean_given_finite": 20.234069400630915,
+      "connected": 0.97875,
+      "genus_over_N": 0.3307756492124308,
+      "boundary_components": 2.5981864623243935,
+      "closed_threads": 2.0571902937420177
+    },
+    {
+      "N": 100,
+      "samples": 40000,
+      "loewy_mean": 46.520575,
+      "loewy_predicted": 45.62782360482519,
+      "probability_finite_global_dimension": 0.06805,
+      "standard_error": 0.0012591584243056948,
+      "conjecture": 0.07071067811865475,
+      "loewy_mean_given_finite": 45.10911094783248,
+      "global_dimension_plus_1_mean_given_finite": 45.39639970609846,
+      "connected": 0.99295,
+      "genus_over_N": 0.4111840978901254,
+      "boundary_components": 3.2135052117427865,
+      "closed_threads": 2.658970743743391
+    },
+    {
+      "N": 300,
+      "samples": 30000,
+      "loewy_mean": 93.3561,
+      "loewy_predicted": 92.48490638428818,
+      "probability_finite_global_dimension": 0.0397,
+      "standard_error": 0.0011272963230668325,
+      "conjecture": 0.040824829046386304,
+      "loewy_mean_given_finite": 93.24937027707809,
+      "global_dimension_plus_1_mean_given_finite": 91.27287993282955,
+      "connected": 0.9973,
+      "genus_over_N": 0.45127878605568367,
+      "boundary_components": 3.7714830041111,
+      "closed_threads": 3.1993047895985827
+    },
+    {
+      "N": 1000,
+      "samples": 12000,
+      "loewy_mean": 196.30166666666668,
+      "loewy_predicted": 195.77521518676576,
+      "probability_finite_global_dimension": 0.024916666666666667,
+      "standard_error": 0.00142290273703935,
+      "conjecture": 0.022360679774997897,
+      "loewy_mean_given_finite": 195.4314381270903,
+      "global_dimension_plus_1_mean_given_finite": 196.41137123745818,
+      "connected": 0.9995833333333334,
+      "genus_over_N": 0.47468036681950815,
+      "boundary_components": 4.3689870779491455,
+      "closed_threads": 3.783659858274281
+    },
+    {
+      "N": 3000,
+      "samples": 4000,
+      "loewy_mean": 382.425,
+      "loewy_predicted": 381.6416905457123,
+      "probability_finite_global_dimension": 0.01525,
+      "standard_error": 0.0019376169319553335,
+      "conjecture": 0.012909944487358056,
+      "loewy_mean_given_finite": 374.24590163934425,
+      "global_dimension_plus_1_mean_given_finite": 383.44262295081967,
+      "connected": 1.0,
+      "genus_over_N": 0.48590750000000005,
+      "boundary_components": 4.93125,
+      "closed_threads": 4.357
+    }
+  ]
+}

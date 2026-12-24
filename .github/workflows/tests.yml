@@ -3,7 +3,7 @@ name: tests
 on: [push, pull_request]
 
 jobs:
-  test:
+  library:
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -17,3 +17,32 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: python -m pip install -e ".[test]"
       - run: python -m pytest -q
+
+  applications:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e . pandas matplotlib pytest
+      - run: python -m pytest -q applications/stock_hubs applications/phylogeny_ladders applications/sentence_trees applications/gentle_algebras
+      - name: bigjump
+        working-directory: applications/bigjump
+        run: |
+          python -m pip install -e ".[test]"
+          python -m pytest -q
+
+  statements:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy
+      - run: python verification/check_statements.py

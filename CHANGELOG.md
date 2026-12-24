@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.4.0
+
+- One repository for the whole project. New folder `applications`: `stock_hubs`, `phylogeny_ladders`, `sentence_trees`, `gentle_algebras`; the project `bigjump` (0.5.0, formerly a repository of its own) moves there unchanged.
+- New folder `verification`: 23 statements of the paper and of the working notes, recomputed without the library.
+- README reorganised around a map of the repository. The library itself is unchanged.
+
+## 0.3.0
+
+- New module `weighted`: dissections weighted by functions of their vertex degrees and of their face sizes. Limit law of the degree of a vertex, and exact law of the maximum degree.
+- `sample_leaf_weighted`: weighted samples of dissections with heavy-tailed face sizes, including the condensation regime (one giant face), where rejection is hopeless. `subcritical_power_law`.
+- Folder `lean`: Lean 4 proofs of the deterministic steps for triangulations, checked at every push.
+- README: the statements on pairs, stacked triangulations and dissections with large faces are now proved in the paper draft. New figure (`examples/figure_large_faces.py`).
+
 ## 0.2.0
 
 - Review before publication. `stacked_degrees` is now iterative (no recursion limit), with the same output.
