@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bigjump"
+version = "0.5.0"
+description = "One big jump or a democratic move? Extremes of portfolio losses and the worst day over a horizon"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Gaspard Lasorne"}, {name = "Elouan Nassih"}, {name = "Marie Robert"}]
+keywords = ["extreme value theory", "heavy tails", "big jump", "condensation", "extremal index",
+            "GARCH", "tail risk", "factor models"]
+dependencies = ["numpy>=1.22", "scipy>=1.8", "matplotlib>=3.5", "pandas>=1.4"]
+
+[project.urls]
+Repository = "https://github.com/loulounassih-prog/randtri"
+
+[project.optional-dependencies]
+real = ["yfinance>=0.2.40"]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["bigjump", "bigjump.studies"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

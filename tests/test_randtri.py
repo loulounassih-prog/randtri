@@ -195,3 +195,66 @@ def test_typical_law_pairs():
     tail = rt.typical_tail_pairs(30)
     for k in range(0, 10):
         assert abs((x >= k).mean() - tail[k]) < 0.01
+
+
+def all_dissections(a, b):
+    """Dissections of the polygon a, a+1, ..., b as pairs (chords with the base, face sizes)."""
+    if b - a == 1:
+        return [((), ())]
+    out = []
+
+    def rec(start, chords, faces, sides):
+        for c in range(start + 1, b + 1):
+            if start == a and c == b:
+                continue
+            for ch, fa in all_dissections(start, c):
+                if c == b:
+                    out.append((((a, b),) + chords + ch, (sides + 2,) + faces + fa))
+                else:
+                    rec(c, chords + ch, faces + fa, sides + 1)
+
+    rec(a, (), (), 0)
+    return out
+
+
+def test_weighted_dynamic_programming_against_enumeration():
+    w = np.array([2.0, 0.5, 1.0, 3.0, 1.0, 1.0, 1.0, 1.0, 1.0])
+    for u, weight in (("all", lambda s: 1.0), ({3: 1.0, 5: 0.7}, lambda s: {3: 1.0, 5: 0.7}.get(s, 0.0))):
+        law = rt.exact_max_degree_law_weighted(range(4, 9), 6, w, u)
+        for n in range(4, 9):
+            tot, by_max = 0.0, np.zeros(n)
+            D = all_dissections(1, n)
+            assert len(D) == {4: 3, 5: 11, 6: 45, 7: 197, 8: 903}[n]
+            for chords, faces in D:
+                deg = degrees_from_edges(n, [c for c in chords if c != (1, n)])[1:]
+                x = np.prod(w[deg]) * np.prod([weight(s) for s in faces])
+                tot += x
+                by_max[deg.max()] += x
+            exact = np.array([by_max[:k].sum() for k in range(7)]) / tot
+            assert np.allclose(law[n], exact, atol=1e-12)
+
+
+def test_weighted_typical_law_known_cases():
+    k = np.arange(15)
+    assert np.allclose(rt.typical_tail_weighted(np.ones(80), D=24)[:15], (k + 2) * 0.5 ** (k + 1), atol=2e-4)
+    # weighted ears: P(deg >= k) = 2^-k (2 + k sqrt a) / (1 + sqrt a) for k >= 1
+    a = 5.0
+    q = rt.typical_tail_weighted(np.r_[a, np.ones(80)], D=24)
+    assert np.allclose(q[1:15], (0.5 ** k * (2 + k * a ** 0.5) / (1 + a ** 0.5))[1:], atol=2e-4)
+    # uniform dissections
+    q = rt.typical_tail_weighted(np.ones(80), "all", D=24)
+    assert np.allclose(q[:15], rt.typical_tail_dissection(2 - 2 ** 0.5)[:15], atol=2e-4)
+
+
+def test_weighted_sampler_against_exact_law():
+    # condensation regime: mean 0.7; the exact law uses the face weights u_s = mu_{s-1}
+    mu = rt.subcritical_power_law(2.9, 0.7, K=2000)
+    n = 24
+    exact = rt.exact_max_degree_law_weighted([n], 6, np.ones(40), {s: mu[s - 1] for s in range(3, n + 1)},
+                                             scale=mu[0])[n]
+    seqs, weights = rt.sample_leaf_weighted(mu, n - 1, 6000, np.random.default_rng(3))
+    top = np.array([rt.dissection_degrees(s)[1:].max() for s in seqs])
+    emp = np.array([weights[top < k].sum() for k in range(7)]) / weights.sum()
+    ess = weights.sum() ** 2 / (weights ** 2).sum()
+    assert ess > 1500
+    assert np.abs(emp - exact).max() < 4 * 0.5 / ess ** 0.5
