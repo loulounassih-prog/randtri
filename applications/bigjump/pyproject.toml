@@ -9,7 +9,7 @@ description = "One big jump or a democratic move? Extremes of portfolio losses a
 readme = "README.md"
 requires-python = ">=3.9"
 license = {text = "MIT"}
-authors = [{name = "Gaspard Lasorne"}, {name = "Elouan Nassih"}, {name = "Marie Robert"}]
+authors = [{name = "Elouan Nassih"}]
 keywords = ["extreme value theory", "heavy tails", "big jump", "condensation", "extremal index",
             "GARCH", "tail risk", "factor models"]
 dependencies = ["numpy>=1.22", "scipy>=1.8", "matplotlib>=3.5", "pandas>=1.4"]

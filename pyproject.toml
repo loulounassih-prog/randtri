@@ -9,7 +9,7 @@ description = "Exact samplers and extremal statistics for random triangulations,
 readme = "README.md"
 requires-python = ">=3.9"
 license = {text = "MIT"}
-authors = [{name = "Gaspard Lasorne"}, {name = "Elouan Nassih"}, {name = "Marie Robert"}]
+authors = [{name = "Elouan Nassih"}]
 dependencies = ["numpy>=1.22"]
 keywords = ["random triangulations", "Galton-Watson trees", "extreme values", "Poisson approximation", "dissections"]
 

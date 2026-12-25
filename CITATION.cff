@@ -6,12 +6,8 @@ date-released: 2026-12-24
 license: MIT
 repository-code: "https://github.com/loulounassih-prog/randtri"
 authors:
-  - family-names: Lasorne
-    given-names: Gaspard
   - family-names: Nassih
     given-names: Elouan
-  - family-names: Robert
-    given-names: Marie
 keywords:
   - random triangulations
   - Galton-Watson trees
