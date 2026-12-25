@@ -1,5 +1,12 @@
 # Lean 4 verification of the deterministic steps
 
+This folder holds two Lean projects:
+
+* this one, for the long paper below: the deterministic steps only, without Mathlib;
+* [`gaowormald/`](gaowormald), for the short paper *A probabilistic proof of the Gao–Wormald
+  theorem on the maximum degree of random triangulations*: the whole proof of its main theorem,
+  stated for uniform triangulations, with Mathlib. See its README.
+
 Lean files that go with the paper *The maximum degree of random triangulations and dissections: a probabilistic approach*. No dependency (Mathlib is not needed), no `sorry`, no added axiom.
 
 ## What is proved

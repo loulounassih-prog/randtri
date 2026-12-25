@@ -1,0 +1,36 @@
+name: lean-gaowormald
+on:
+  push:
+    paths:
+      - 'lean/gaowormald/**'
+      - '.github/workflows/lean-gaowormald.yml'
+  pull_request:
+    paths:
+      - 'lean/gaowormald/**'
+      - '.github/workflows/lean-gaowormald.yml'
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: lean/gaowormald
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        working-directory: .
+        run: |
+          curl -sSfL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: No sorry and no added axiom
+        run: "! grep -rnE 'sorry|^axiom|native_decide' GaoWormald GaoWormald.lean"
+      - name: Download the compiled Mathlib
+        run: lake exe cache get
+      - name: Compile the proofs
+        run: lake build
+      - name: Statement, axioms and tests
+        run: |
+          lake env lean Check.lean | tee out.txt
+          ! grep -q sorryAx out.txt

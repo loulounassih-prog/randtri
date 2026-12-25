@@ -15,7 +15,7 @@ This repository is the companion code of a paper in preparation, *The maximum de
 | [`randtri/`](randtri) | the library: exact samplers for random triangulations and dissections up to $n = 10^5$ and beyond, predicted and exact laws (numpy only) |
 | [`applications/`](applications) | five studies, four of them on real data, each with its question, figure, limits and script (table below) |
 | [`verification/`](verification) | the statements of the paper and of our working notes, recomputed from scratch without the library |
-| [`lean/`](lean) | the deterministic steps of the proof for triangulations, checked by a proof assistant |
+| [`lean/`](lean) | proofs checked by a proof assistant: the theorem of Gao and Wormald in full ([`lean/gaowormald`](lean/gaowormald)), and the deterministic steps of the long paper |
 | [`examples/`](examples), [`tests/`](tests) | experiments and figures of this page; tests |
 
 | application | question | answer |
@@ -43,7 +43,7 @@ This repository is the companion code of a paper in preparation, *The maximum de
 | two independent uniform triangulations, summed degree | negative binomial $(4, 1/2)$ | proved in the paper draft |
 | stacked triangulation in dimension $d$ | `typical_tail_stacked(d)` | proved in the paper draft, using a theorem of Kortchemski and Vetter (2026, preprint) |
 
-The paper has not been refereed yet. The main deterministic steps for triangulations are checked by a proof assistant (folder [`lean`](lean)); the probabilistic estimates and the limit theorems are not.
+The paper has not been refereed yet. For uniform triangulations, the new proof of the theorem of Gao and Wormald is checked in full by a proof assistant (folder [`lean/gaowormald`](lean/gaowormald)). For the other models, only the main deterministic steps are checked (folder [`lean`](lean)); the probabilistic estimates and the limit theorems are not.
 
 ![large faces](docs/figures/large_faces.png)
 
@@ -121,7 +121,7 @@ A result worth highlighting: for two independent uniform triangulations of the $
 ## How the results are checked
 
 - `verification/check_statements.py` recomputes 23 statements of the paper and of the notes by brute force or by exact recurrences, without the library (about 20 seconds).
-- `lean/` holds formal proofs of the deterministic steps.
+- `lean/gaowormald/` holds a complete formal proof of the theorem of Gao and Wormald for uniform triangulations; `lean/` holds formal proofs of the deterministic steps for the other statements.
 - Each application has its own tests, which compare its code with complete enumeration or with known cases.
 
 The tests of the library (`tests/test_randtri.py`) compare the samplers and formulas with exact answers:

@@ -1,0 +1,127 @@
+# The Gao–Wormald theorem in Lean 4
+
+[![lean-gaowormald](https://github.com/loulounassih-prog/randtri/actions/workflows/lean-gaowormald.yml/badge.svg)](https://github.com/loulounassih-prog/randtri/actions/workflows/lean-gaowormald.yml)
+
+A formal proof, in Lean 4 with Mathlib, of the main theorem of
+
+> G. Lasorne, E. Nassih, M. Robert, *A probabilistic proof of the Gao–Wormald theorem on the
+> maximum degree of random triangulations* (draft, December 2026).
+
+There is no `sorry`, and no axiom beyond Lean's three standard ones:
+
+```
+#print axioms GW.gao_wormald_tri
+'GW.gao_wormald_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+## The statement
+
+```lean
+theorem GW.gao_wormald_tri : ∀ ε > 0, ∃ N0 : ℕ, ∀ n ≥ N0, ∀ k : ℕ,
+    |(((Tri n).filter (fun D => maxDegTri n D < k)).card : ℝ) / (Tri n).card - (1 - q k) ^ n|
+      < ε
+```
+
+* `Tri n` is the set of triangulations of the convex polygon with vertices `1, ..., n`: the maximal
+  sets of pairwise non-crossing diagonals (`Triangulation.lean`). A diagonal is a pair `(i, j)`
+  with `1 ≤ i`, `i + 2 ≤ j ≤ n`, `(i, j) ≠ (1, n)`; two diagonals cross when their endpoints
+  interleave strictly.
+* `maxDegTri n D` is the maximum over the vertices of the number of diagonals of `D` that end there.
+* `q k = (k + 2) / 2^(k + 1)`.
+
+So this is `sup_k |P(Δ_n < k) - (1 - q_k)^n| → 0` for a uniform triangulation, as in Theorem 1.1
+of the paper. Along the way, `card_Tri m : (Tri (m + 2)).card = catalan m`.
+
+The proof goes through binary trees. `GW.gao_wormald` (`Final.lean`) is the same statement for the
+uniform binary tree with `m` internal nodes:
+
+```lean
+theorem GW.gao_wormald : ∀ ε > 0, ∃ N0 : ℕ, ∀ m ≥ N0, ∀ k : ℕ,
+    |Pr m (fun t => maxDeg t < k) - (1 - q k) ^ (m + 2)| < ε
+```
+
+* `Pr m E` is the uniform probability on the binary trees with `m` internal nodes
+  (`BinaryTree.treesOfNumNodesEq m`, of cardinality `catalan m`).
+* Such a tree codes a triangulation of the convex polygon with `n = m + 2` vertices
+  (`Basic.lean`). The degree of vertex `1` is `leftSpine t - 1`, that of vertex `m + 2` is
+  `rightSpine t - 1`, and that of vertex `p + 2` is `x + y`, where `(x, y)` is read on the fringe
+  subtree at in-order position `p`. `maxDeg t` is the maximum of these degrees.
+
+`Triangulation.lean` then proves that `t ↦ tri t 1` is a bijection from these trees onto
+`Tri (m + 2)` (`tri_inj`, `tri_surj`) and that it carries `maxDeg` to `maxDegTri`
+(`maxDegTri_tri_lt_iff`).
+
+**Scope.** Formalised: Theorem 1.1 and everything it uses. Not formalised: Theorem 3.1 for general
+targets (only the targets `{x + y ≥ k}` needed for the maximum degree are covered),
+Proposition 3.5 (several types of marks), Corollary 4.1 (position of the vertex of maximum
+degree), and the simulations.
+
+## How to check it
+
+What has to be read is the statement, not the proofs: Lean's kernel checks every step of the
+proofs, and it refuses the file if one is wrong. So:
+
+1. **Read the definitions used by the statement**: `IsDiag`, `Cross`, `IsTri`, `Tri`, `deg`,
+   `maxDegTri` at the start and the end of `GaoWormald/Triangulation.lean`, and `q` in
+   `GaoWormald/Sums.lean` (one line). About forty lines in all. Check that they say what the paper
+   says.
+2. **Check that the proofs compile**, with nothing assumed. Either look at the GitHub workflow
+   `lean-gaowormald` (badge above, tab *Actions*), which does the steps below at each push, or run
+   them yourself after installing [elan](https://github.com/leanprover/elan):
+
+   ```
+   lake exe cache get        # downloads the compiled Mathlib (a few GB)
+   lake build                # compiles every proof; an error means that a proof is wrong
+   lake env lean Check.lean  # prints the statement and its axioms, and runs small tests
+   ```
+
+   `Check.lean` must print only `propext`, `Classical.choice` and `Quot.sound`. A `sorry` would show
+   up as `sorryAx`, and an added axiom under its own name. The workflow also checks that the
+   sources contain no `sorry`, no `axiom` and no `native_decide`.
+
+Toolchain `leanprover/lean4:v4.38.0-rc2`, Mathlib commit `ecd4509d8dc5c4a5ad93baf553949474db666a08`
+(pinned in `lakefile.toml`). The full build takes a few minutes once the Mathlib cache is in place.
+
+## Files
+
+| File | Content | Paper |
+|---|---|---|
+| `Basic.lean` | trees, spines, fringe subtrees, degrees, `maxDeg` | §2 |
+| `Graft.lean` | grafting and contracting pockets; exact count of trees with prescribed pockets | Lemma 3.2 (i) |
+| `Estimates.lean` | `ζ m = catalan m / 4^m`: two-sided bounds, partial sums, ratios | Lemma 2.1 (i) |
+| `Spine.lean` | generating series of spines, forests and pockets | (3), (4) |
+| `Forest.lean` | point bound and partial sums for forests | Lemma 2.1 (ii), (iii) |
+| `Sums.lean` | `q k`, geometric moments, square sums | |
+| `Pockets.lean` | weights of marked pockets, local ones close to `q k` | Lemma 3.2 (ii), (iii) |
+| `Fringe.lean` | laminarity, fringe of a fringe, one-position probabilities | |
+| `Marked.lean` | one vertex; expected numbers of marked and of non-local vertices | Lemmas 2.2, 3.3 |
+| `Nested.lean` | two marked vertices in one pocket | Lemma 3.4 |
+| `Family.lean` | separated families, and a separated family plus one close pair | Steps 2, 3 |
+| `Bonf.lean` | Bonferroni inequalities, for events and for the binomial | |
+| `Poisson.lean` | Steps A–C: from `maxDeg` to isolated local marked vertices to `(1 - qL)^|I|` | Theorem 3.1 |
+| `Main.lean` | the master inequality, all error terms explicit | |
+| `Final.lean` | the limit, and the theorem for all `k` by monotonicity | Theorem 1.1 (trees) |
+| `Triangulation.lean` | diagonals, triangulations, the bijection with trees, degrees | §2, Theorem 1.1 |
+
+## Differences with the written proof
+
+The structure is that of the paper; some steps are done differently, because it was simpler to
+formalise:
+
+* All probabilities are finite weighted sums over trees; no measure theory.
+* The forest point bound is `Fz K s ≤ (1/2) K^3 2^K (s + K)^(-3/2)`, weaker in `K` than Lemma 2.1;
+  only powers of `log n` are lost.
+* "No pocket" (Lemma 3.3) is proved in expectation over the positions, which removes the position
+  constraints.
+* "Two vertices in one pocket" (Lemma 3.4) is an induction along the spine of the pocket.
+* Instead of the method of moments, the proof uses the isolated local marked vertices (no other
+  one within `2L`), the Bonferroni inequalities on both sides, and compares directly with
+  `(1 - qL)^|I|` through the Bonferroni inequalities for independent events; there is no
+  exponential.
+* The scale is `L = (k + 1)^10`, a function of `k`; in the range `η ≤ n q_k ≤ Λ` every error is then
+  a function of `k` that tends to `0`.
+* The values of `k` outside this range are handled by monotonicity, as in the paper.
+
+## Credits
+
+The formalisation was written by Claude (Anthropic) and checked by Lean's kernel.

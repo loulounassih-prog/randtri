@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- New folder `lean/gaowormald`: a complete Lean 4 proof, with Mathlib, of the theorem of Gao and Wormald for uniform triangulations, as in the short paper. No `sorry`, only Lean's three standard axioms; checked at every change by the workflow `lean-gaowormald`. The library itself is unchanged.
+
 ## 0.4.0
 
 - One repository for the whole project. New folder `applications`: `stock_hubs`, `phylogeny_ladders`, `sentence_trees`, `gentle_algebras`; the project `bigjump` (0.5.0, formerly a repository of its own) moves there unchanged.
