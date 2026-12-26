@@ -4,7 +4,7 @@
 
 **The largest degree in a random triangulation, and what the same mathematics says elsewhere**: stock portfolios, correlation networks, evolutionary trees, sentences, algebras.
 
-This repository is the companion code of a paper in preparation, *The maximum degree of random triangulations and dissections: a probabilistic approach* (E. Nassih). It extends the probabilistic proof of the theorem of Gao and Wormald written with G. Lasorne and M. Robert, which is checked in Lean in [`lean/gaowormald`](lean/gaowormald). Everything comes from one statement:
+This repository is the companion code of a paper in preparation, *The maximum degree of random triangulations and dissections: a probabilistic approach* (E. Nassih). It grew out of a joint work with G. Lasorne and M. Robert, which proves the theorem of Gao and Wormald on uniform triangulations by the Chen–Stein method. The theorem of Gao and Wormald is also checked in Lean in [`lean/gaowormald`](lean/gaowormald), by the argument of the paper: cut out the neighbourhood of a vertex and replace it by a single side. Everything comes from one statement:
 
 > in many random models, the maximum vertex degree behaves like the maximum of $n$ independent copies of an explicit typical degree, uniformly in the level $k$: $\mathbb P(\Delta_n < k) = (1 - \mathbb P(Y \ge k))^n + o(1)$.
 

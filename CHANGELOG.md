@@ -2,9 +2,9 @@
 
 ## Unreleased
 
-- New folder `lean/gaowormald`: a complete Lean 4 proof, with Mathlib, of the theorem of Gao and Wormald for uniform triangulations, as in the short paper. No `sorry`, only Lean's three standard axioms; checked at every change by the workflow `lean-gaowormald`. The library itself is unchanged.
+- New folder `lean/gaowormald`: a complete Lean 4 proof, with Mathlib, of the theorem of Gao and Wormald for uniform triangulations, by the argument of the short version of the paper (Sections 2 and 3). No `sorry`, only Lean's three standard axioms; checked at every change by the workflow `lean-gaowormald`. The library itself is unchanged.
 - `lean/gaowormald`: Theorem 3.1 of the paper when every vertex has the same target, any set of pairs `(deg⁻, deg⁺)`: the event "no vertex is marked" (`GW.rare_common_tri`), and the whole law of the number of marked vertices, in total variation, against the binomial law (`GW.rare_common_tri_tv`). Same axioms, no `sorry`.
-- The software is now credited to Elouan Nassih alone (`CITATION.cff`, `LICENSE`, `pyproject.toml`). The probabilistic proof of the theorem of Gao and Wormald is joint work with G. Lasorne and M. Robert, and is cited as such.
+- The software is now credited to Elouan Nassih alone (`CITATION.cff`, `LICENSE`, `pyproject.toml`). The joint work with G. Lasorne and M. Robert, a probabilistic proof of the theorem of Gao and Wormald by the Chen–Stein method, is cited as such; it is not the proof formalised in `lean/gaowormald`.
 
 ## 0.4.0
 

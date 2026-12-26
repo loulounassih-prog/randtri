@@ -2,10 +2,17 @@
 
 [![lean-gaowormald](https://github.com/loulounassih-prog/randtri/actions/workflows/lean-gaowormald.yml/badge.svg)](https://github.com/loulounassih-prog/randtri/actions/workflows/lean-gaowormald.yml)
 
-A formal proof, in Lean 4 with Mathlib, of the main theorem of
+A formal proof, in Lean 4 with Mathlib, of the theorem of Gao and Wormald on the maximum degree of
+a uniform random triangulation, by the argument of
 
-> G. Lasorne, E. Nassih, M. Robert, *A probabilistic proof of the Gao–Wormald theorem on the
-> maximum degree of random triangulations* (draft, December 2026).
+> E. Nassih, *Why the degrees of a random triangulation look independent* (manuscript, 2026),
+
+Sections 2 and 3, in the case of the uniform triangulation (`μ_0 = μ_2 = 1/2`) and of one
+dissection (`h = 1`). This argument cuts out the neighbourhood of a vertex and replaces it by a
+single side. Below, "the paper" means this manuscript, whose numbering we follow. The same theorem
+has another probabilistic proof, by the Chen–Stein method, in G. Lasorne, E. Nassih, M. Robert,
+*A probabilistic proof of the Gao–Wormald theorem on the maximum degree of random triangulations*
+(2026); that proof is not formalised here.
 
 There is no `sorry`, and no axiom beyond Lean's three standard ones:
 
@@ -30,7 +37,7 @@ theorem GW.gao_wormald_tri : ∀ ε > 0, ∃ N0 : ℕ, ∀ n ≥ N0, ∀ k : ℕ
 * `q k = (k + 2) / 2^(k + 1)`.
 
 So this is `sup_k |P(Δ_n < k) - (1 - q_k)^n| → 0` for a uniform triangulation, as in Theorem 1.1
-of the paper. Along the way, `card_Tri m : (Tri (m + 2)).card = catalan m`.
+of the paper in this case. Along the way, `card_Tri m : (Tri (m + 2)).card = catalan m`.
 
 The proof goes through binary trees. `GW.gao_wormald` (`Final.lean`) is the same statement for the
 uniform binary tree with `m` internal nodes:
@@ -94,10 +101,12 @@ for any set of pockets, and the target is first cut at `x + y ≤ 2 log₂ n + 2
 Step C uses the Bonferroni inequalities for "exactly `j` events", and the total variation is
 controlled by the values `j ≤ J` and the binomial tail beyond `J`.
 
-**Scope.** Formalised: Theorem 1.1 and everything it uses, and Theorem 3.1 when all vertices share
-one target (in total variation, with the binomial law in place of the Poisson law). Not
-formalised: Theorem 3.1 for targets that depend on the vertex, Proposition 3.5 (several types of
-marks), Corollary 4.1 (position of the vertex of maximum degree), and the simulations.
+**Scope.** Formalised: Theorem 1.1 for the uniform triangulation and everything it uses, and
+Theorem 3.1 for one dissection (`h = 1`) when all vertices share one target (in total variation,
+with the binomial law in place of the Poisson law). Not formalised: Theorem 3.1 for several
+dissections or for targets that depend on the vertex, Proposition 3.5 (several types of marks),
+Corollary 4.1 (position of the vertex of maximum degree), the other Boltzmann dissections, and the
+simulations.
 
 ## How to check it
 
@@ -135,7 +144,7 @@ Toolchain `leanprover/lean4:v4.38.0-rc2`, Mathlib commit `ecd4509d8dc5c4a5ad93ba
 | `Basic.lean` | trees, spines, fringe subtrees, degrees, `maxDeg` | §2 |
 | `Graft.lean` | grafting and contracting pockets; exact count of trees with prescribed pockets | Lemma 3.2 (i) |
 | `Estimates.lean` | `ζ m = catalan m / 4^m`: two-sided bounds, partial sums, ratios | Lemma 2.1 (i) |
-| `Spine.lean` | generating series of spines, forests and pockets | (3), (4) |
+| `Spine.lean` | generating series of spines, forests and pockets | (4), (5) |
 | `Forest.lean` | point bound and partial sums for forests | Lemma 2.1 (ii), (iii) |
 | `Sums.lean` | `q k`, geometric moments, square sums | |
 | `Pockets.lean` | weights of marked pockets, local ones close to `q k` | Lemma 3.2 (ii), (iii) |

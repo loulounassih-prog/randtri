@@ -1,7 +1,9 @@
 # Blueprint: the Gao–Wormald theorem in Lean
 
-Goal: a complete Lean 4 + Mathlib proof, with no `sorry` and no added axiom, of the main theorem of
-`4_papier/paper_triangulations.typ`:
+Goal: a complete Lean 4 + Mathlib proof, with no `sorry` and no added axiom, of Theorem 1.1 of
+`4_papier/paper_short.typ` (E. Nassih, *Why the degrees of a random triangulation look
+independent*), in the case of the uniform triangulation and of one dissection (`h = 1`); the
+numbering below is that of this manuscript:
 
     sup_k | P(Δ_n < k) - (1 - q_k)^n | → 0,   q_k = (k + 2) / 2^(k + 1),
 
