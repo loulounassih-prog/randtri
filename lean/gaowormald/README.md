@@ -51,8 +51,33 @@ theorem GW.gao_wormald : ∀ ε > 0, ∃ N0 : ℕ, ∀ m ≥ N0, ∀ k : ℕ,
 `Tri (m + 2)` (`tri_inj`, `tri_surj`) and that it carries `maxDeg` to `maxDegTri`
 (`maxDegTri_tri_lt_iff`).
 
-**Scope.** Formalised: Theorem 1.1 and everything it uses. Not formalised: Theorem 3.1 for general
-targets (only the targets `{x + y ≥ k}` needed for the maximum degree are covered),
+## Rare vertices for a common target
+
+The same files also prove the conclusion `P(no vertex is marked) = e^(-λ_n) + o(1)` of
+Theorem 3.1, when every vertex has the same target:
+
+```lean
+theorem GW.rare_common_tri (Λ : ℝ) (hΛ : 1 ≤ Λ) : ∀ ε > 0, ∃ N0 : ℕ, ∀ n ≥ N0,
+    ∀ G : ℕ × ℕ → Bool, Real.log n ^ 9 * Gen.pG G ≤ 1 → (n : ℝ) * Gen.pG G ≤ Λ →
+      |(((Tri n).filter (NoMarkTri G n)).card : ℝ) / (Tri n).card - (1 - Gen.pG G) ^ n| ≤ ε
+```
+
+* `G` is the target, any set of pairs `(x, y)`, given by its indicator.
+* `degLo D v` and `degHi D v` count the diagonals of `D` from `v` to smaller and to larger
+  vertices, `pairTri D v = (degLo D v, degHi D v)`, and `NoMarkTri G n D` says that no vertex
+  `v ∈ [1, n]` has `pairTri D v ∈ G` (`GenTri.lean`).
+* `Gen.pG G = ∑' (x, y), [G (x, y)] 2^-(x+y+2)` is the probability that two independent
+  geometric variables of parameter `1/2` fall in `G` (`GenRare.lean`).
+
+The hypothesis `(log n)^9 p ≤ 1` is weaker than the paper's `(log n)^C p → 0` for every `C`,
+and the constant `Λ` is fixed before `ε`, so the bound is uniform over all targets with
+`n p ≤ Λ`. Since `|(1 - p)^n - e^(-np)| ≤ n p^2`, this is the statement of the paper for one
+target. The proof is the same as for the maximum degree; `Gen*.lean` redo the pocket estimates
+for any set of pockets, and the target is first cut at `x + y ≤ 2 log₂ n + 2`.
+
+**Scope.** Formalised: Theorem 1.1 and everything it uses, and Theorem 3.1 for the event
+"no vertex is marked" when all vertices share one target. Not formalised: Theorem 3.1 for the
+whole law of the number of marked vertices and for targets that depend on the vertex,
 Proposition 3.5 (several types of marks), Corollary 4.1 (position of the vertex of maximum
 degree), and the simulations.
 
@@ -64,7 +89,8 @@ proofs, and it refuses the file if one is wrong. So:
 1. **Read the definitions used by the statement**: `IsDiag`, `Cross`, `IsTri`, `Tri`, `deg`,
    `maxDegTri` at the start and the end of `GaoWormald/Triangulation.lean`, and `q` in
    `GaoWormald/Sums.lean` (one line). About forty lines in all. Check that they say what the paper
-   says.
+   says. For `rare_common_tri`, also `cnt`, `degLo`, `degHi`, `pairTri`, `NoMarkTri` in
+   `GaoWormald/GenTri.lean` and `wpair`, `pG` in `GaoWormald/GenRare.lean`.
 2. **Check that the proofs compile**, with nothing assumed. Either look at the GitHub workflow
    `lean-gaowormald` (badge above, tab *Actions*), which does the steps below at each push, or run
    them yourself after installing [elan](https://github.com/leanprover/elan):
@@ -102,6 +128,13 @@ Toolchain `leanprover/lean4:v4.38.0-rc2`, Mathlib commit `ecd4509d8dc5c4a5ad93ba
 | `Main.lean` | the master inequality, all error terms explicit | |
 | `Final.lean` | the limit, and the theorem for all `k` by monotonicity | Theorem 1.1 (trees) |
 | `Triangulation.lean` | diagonals, triangulations, the bijection with trees, degrees | §2, Theorem 1.1 |
+| `GenFamily.lean` | separated families and close pairs, for any set of pockets | Steps 2, 3 |
+| `GenPoisson.lean` | Steps B and C for any set of pockets | Theorem 3.1 |
+| `GenTarget.lean` | a target bounded in `x + y`: its pockets and their weight `qG` | Lemma 3.2 |
+| `GenMain.lean` | the master inequality for a bounded target | |
+| `GenFinal.lean` | the limit for a bounded target (`rareG`) | |
+| `GenRare.lean` | any target: its weight `pG`, the cut at `x + y ≤ K` (`rare_common`) | Theorem 3.1 (trees) |
+| `GenTri.lean` | the two halves of the degree, read on the tree; `rare_common_tri` | Theorem 3.1 |
 
 ## Differences with the written proof
 

@@ -7,6 +7,8 @@ open GW
 #print axioms gao_wormald_tri
 #print axioms gao_wormald
 #print axioms card_Tri
+#check @rare_common_tri
+#print axioms rare_common_tri
 
 -- the hexagon: 6 of its 14 triangulations have a vertex with 3 diagonals
 #guard ((trees 4).filter (fun t => maxDeg t = 3)).card = 6
@@ -14,3 +16,7 @@ open GW
 #guard ∀ t ∈ trees 5, (tri t 1).card = 4 ∧ ∀ e ∈ tri t 1, e ∈ diags 1 7
 -- the degrees read on the tree are the numbers of diagonals at the vertices
 #guard ∀ t ∈ trees 5, maxDegTri 7 (tri t 1) = maxDeg t
+-- each diagonal at a vertex goes either to a smaller or to a larger vertex
+#guard ∀ t ∈ trees 5, ∀ v ∈ List.range 9, degLo (tri t 1) v + degHi (tri t 1) v = deg (tri t 1) v
+-- the vertex 1 has no smaller neighbour by a diagonal, the vertex 7 no larger one
+#guard ∀ t ∈ trees 5, degLo (tri t 1) 1 = 0 ∧ degHi (tri t 1) 7 = 0

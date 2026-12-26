@@ -109,7 +109,7 @@ Monotonicity in `k` and `q_(k+1) ≥ q_k / 2` handle the `k` with `n q_k > Λ`; 
 
 ## Status
 
-Done, no `sorry`, axioms `propext`, `Classical.choice`, `Quot.sound`. About 5 500 lines.
+Done, no `sorry`, axioms `propext`, `Classical.choice`, `Quot.sound`. About 7 900 lines.
 
 * Layer 1, the whole proof for binary trees: `GW.gao_wormald` in `Final.lean`
   (Basic, Graft, Estimates, Spine, Forest, Sums, Pockets, Fringe, Marked, Nested, Family, Bonf,
@@ -120,6 +120,14 @@ Done, no `sorry`, axioms `propext`, `Classical.choice`, `Quot.sound`. About 5 50
   the tree (`deg_tri_first`, `deg_tri_last`, `deg_tri_mid`), and `GW.gao_wormald_tri` is the
   theorem for uniform triangulations.
 
-Not formalised: Theorem 3.1 for general targets (only the targets `{x + y ≥ k}` used for the
-maximum degree are covered), Proposition 3.5 (several types of marks), Corollary 4.1 (position of
-the vertex of maximum degree), and the simulations of Section 4.
+* Layer 3, one common target (`Gen*.lean`, about 2 400 lines): Theorem 3.1 for the event
+  "no vertex is marked" when every vertex has the same target `G ⊂ ℕ²`, under
+  `(log n)^9 pG ≤ 1` and `n pG ≤ Λ` (`GW.rare_common_tri`). The pocket estimates are redone for
+  any set of pockets; a marked vertex of `G` is marked for the threshold `x + y ≥ k`, where `k` is
+  the least `x + y` in `G`, so the earlier bounds apply. The target is cut at
+  `x + y ≤ 2 log₂ n + 2`; the rest has weight at most `q (K + 1) ≤ n^-2` up to powers of `log n`.
+  `degLo` and `degHi` split the degree by direction (`pair_tri_mid`).
+
+Not formalised: Theorem 3.1 for the whole law of the number of marked vertices and for targets that
+depend on the vertex, Proposition 3.5 (several types of marks), Corollary 4.1 (position of the
+vertex of maximum degree), and the simulations of Section 4.
