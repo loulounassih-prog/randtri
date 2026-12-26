@@ -21,3 +21,6 @@ import GaoWormald.GenMain
 import GaoWormald.GenFinal
 import GaoWormald.GenRare
 import GaoWormald.GenTri
+import GaoWormald.GenBin
+import GaoWormald.GenLaw
+import GaoWormald.GenLawTri

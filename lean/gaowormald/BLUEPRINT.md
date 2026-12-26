@@ -109,7 +109,7 @@ Monotonicity in `k` and `q_(k+1) ≥ q_k / 2` handle the `k` with `n q_k > Λ`; 
 
 ## Status
 
-Done, no `sorry`, axioms `propext`, `Classical.choice`, `Quot.sound`. About 7 900 lines.
+Done, no `sorry`, axioms `propext`, `Classical.choice`, `Quot.sound`. About 9 500 lines.
 
 * Layer 1, the whole proof for binary trees: `GW.gao_wormald` in `Final.lean`
   (Basic, Graft, Estimates, Spine, Forest, Sums, Pockets, Fringe, Marked, Nested, Family, Bonf,
@@ -127,7 +127,12 @@ Done, no `sorry`, axioms `propext`, `Classical.choice`, `Quot.sound`. About 7 90
   the least `x + y` in `G`, so the earlier bounds apply. The target is cut at
   `x + y ≤ 2 log₂ n + 2`; the rest has weight at most `q (K + 1) ≤ n^-2` up to powers of `log n`.
   `degLo` and `degHi` split the degree by direction (`pair_tri_mid`).
+* Layer 4, the law of the number of marked vertices for one common target (`GenBin`, `GenLaw`,
+  `GenLawTri`, about 1 600 lines): `|P(X = j) - P(Bin(n, pG) = j)| → 0` for each `j ≤ J`
+  (Bonferroni for exactly `j` events, then the same comparisons as for `j = 0`), and the total
+  variation from the first `J + 1` values and the tail `P(Bin(n, p) > J) ≤ (np)^(J+1)/(J+1)!`
+  (`GW.rare_common_tri_tv`). The Poisson law of the paper is replaced by the binomial law
+  (equivalent, by Le Cam's inequality `d_TV ≤ n p^2`, not formalised).
 
-Not formalised: Theorem 3.1 for the whole law of the number of marked vertices and for targets that
-depend on the vertex, Proposition 3.5 (several types of marks), Corollary 4.1 (position of the
+Not formalised: Theorem 3.1 for targets that depend on the vertex, Proposition 3.5 (several types of marks), Corollary 4.1 (position of the
 vertex of maximum degree), and the simulations of Section 4.

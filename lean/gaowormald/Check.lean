@@ -9,6 +9,8 @@ open GW
 #print axioms card_Tri
 #check @rare_common_tri
 #print axioms rare_common_tri
+#check @rare_common_tri_tv
+#print axioms rare_common_tri_tv
 
 -- the hexagon: 6 of its 14 triangulations have a vertex with 3 diagonals
 #guard ((trees 4).filter (fun t => maxDeg t = 3)).card = 6
@@ -20,3 +22,6 @@ open GW
 #guard ∀ t ∈ trees 5, ∀ v ∈ List.range 9, degLo (tri t 1) v + degHi (tri t 1) v = deg (tri t 1) v
 -- the vertex 1 has no smaller neighbour by a diagonal, the vertex 7 no larger one
 #guard ∀ t ∈ trees 5, degLo (tri t 1) 1 = 0 ∧ degHi (tri t 1) 7 = 0
+-- the vertices marked by the target `x + y ≥ 3` are those with at least 3 diagonals
+#guard ∀ t ∈ trees 5, markTri (fun z => decide (3 ≤ z.1 + z.2)) 7 (tri t 1) =
+  ((Finset.Icc 1 7).filter fun v => 3 ≤ deg (tri t 1) v).card

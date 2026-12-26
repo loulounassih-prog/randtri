@@ -69,17 +69,35 @@ theorem GW.rare_common_tri (Λ : ℝ) (hΛ : 1 ≤ Λ) : ∀ ε > 0, ∃ N0 : �
 * `Gen.pG G = ∑' (x, y), [G (x, y)] 2^-(x+y+2)` is the probability that two independent
   geometric variables of parameter `1/2` fall in `G` (`GenRare.lean`).
 
+The whole law of the number of marked vertices is also covered:
+
+```lean
+theorem GW.rare_common_tri_tv (Λ : ℝ) (hΛ : 1 ≤ Λ) : ∀ ε > 0, ∃ N0 : ℕ, ∀ n ≥ N0,
+    ∀ G : ℕ × ℕ → Bool, Real.log n ^ 9 * Gen.pG G ≤ 1 → (n : ℝ) * Gen.pG G ≤ Λ →
+      ∑ j ∈ range (n + 1), |(((Tri n).filter (fun D => markTri G n D = j)).card : ℝ) / (Tri n).card -
+        binP n (Gen.pG G) j| ≤ ε
+```
+
+* `markTri G n D` is the number of marked vertices of `D` (`GenLawTri.lean`).
+* `binP n p j = C(n, j) p^j (1 - p)^(n - j)` (`GenBin.lean`).
+
+So the total variation distance between the number of marked vertices and `Bin(n, p)` tends to
+`0`. The paper states it with the Poisson law of parameter `np`; the two are equivalent here,
+since `d_TV(Bin(n, p), Poisson(np)) ≤ n p^2 ≤ Λ p → 0` (Le Cam's inequality, classical, not
+formalised).
+
 The hypothesis `(log n)^9 p ≤ 1` is weaker than the paper's `(log n)^C p → 0` for every `C`,
 and the constant `Λ` is fixed before `ε`, so the bound is uniform over all targets with
 `n p ≤ Λ`. Since `|(1 - p)^n - e^(-np)| ≤ n p^2`, this is the statement of the paper for one
 target. The proof is the same as for the maximum degree; `Gen*.lean` redo the pocket estimates
-for any set of pockets, and the target is first cut at `x + y ≤ 2 log₂ n + 2`.
+for any set of pockets, and the target is first cut at `x + y ≤ 2 log₂ n + 2`. For the whole law,
+Step C uses the Bonferroni inequalities for "exactly `j` events", and the total variation is
+controlled by the values `j ≤ J` and the binomial tail beyond `J`.
 
-**Scope.** Formalised: Theorem 1.1 and everything it uses, and Theorem 3.1 for the event
-"no vertex is marked" when all vertices share one target. Not formalised: Theorem 3.1 for the
-whole law of the number of marked vertices and for targets that depend on the vertex,
-Proposition 3.5 (several types of marks), Corollary 4.1 (position of the vertex of maximum
-degree), and the simulations.
+**Scope.** Formalised: Theorem 1.1 and everything it uses, and Theorem 3.1 when all vertices share
+one target (in total variation, with the binomial law in place of the Poisson law). Not
+formalised: Theorem 3.1 for targets that depend on the vertex, Proposition 3.5 (several types of
+marks), Corollary 4.1 (position of the vertex of maximum degree), and the simulations.
 
 ## How to check it
 
@@ -90,7 +108,9 @@ proofs, and it refuses the file if one is wrong. So:
    `maxDegTri` at the start and the end of `GaoWormald/Triangulation.lean`, and `q` in
    `GaoWormald/Sums.lean` (one line). About forty lines in all. Check that they say what the paper
    says. For `rare_common_tri`, also `cnt`, `degLo`, `degHi`, `pairTri`, `NoMarkTri` in
-   `GaoWormald/GenTri.lean` and `wpair`, `pG` in `GaoWormald/GenRare.lean`.
+   `GaoWormald/GenTri.lean` and `wpair`, `pG` in `GaoWormald/GenRare.lean`; for
+   `rare_common_tri_tv`, also `markTri` in `GaoWormald/GenLawTri.lean` and `binP` in
+   `GaoWormald/GenBin.lean`.
 2. **Check that the proofs compile**, with nothing assumed. Either look at the GitHub workflow
    `lean-gaowormald` (badge above, tab *Actions*), which does the steps below at each push, or run
    them yourself after installing [elan](https://github.com/leanprover/elan):
@@ -135,6 +155,9 @@ Toolchain `leanprover/lean4:v4.38.0-rc2`, Mathlib commit `ecd4509d8dc5c4a5ad93ba
 | `GenFinal.lean` | the limit for a bounded target (`rareG`) | |
 | `GenRare.lean` | any target: its weight `pG`, the cut at `x + y ≤ K` (`rare_common`) | Theorem 3.1 (trees) |
 | `GenTri.lean` | the two halves of the degree, read on the tree; `rare_common_tri` | Theorem 3.1 |
+| `GenBin.lean` | binomial law, Bonferroni for exactly `j` events, total variation | |
+| `GenLaw.lean` | the law of the number of marked vertices, bounded target (`rareGj`) | Theorem 3.1 |
+| `GenLawTri.lean` | any target, total variation (`rare_common_tv`, `rare_common_tri_tv`) | Theorem 3.1 |
 
 ## Differences with the written proof
 
